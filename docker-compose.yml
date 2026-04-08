@@ -7,12 +7,13 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - ./mlflow_artifacts:/mlflow/artifacts
       - ./mlflow_db:/mlflow
     command: >
       mlflow server
       --backend-store-uri sqlite:///mlflow/mlflow.db
-      --artifacts-destination /mlflow/artifacts
+      --default-artifact-root s3://com.cg.cx-general/mlflow/artifacts
       --host 0.0.0.0
-      --serve-artifacts
+      --port 5000
       --allowed-hosts "*"
+    environment:
+     AWS_DEFAULT_REGION: ap-south-1
