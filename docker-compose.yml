@@ -1,19 +1,18 @@
 version: "3.9"
 
-services:
+services: 
   mlflow:
     build: .
     container_name: mlflow-server
     ports:
       - "5000:5000"
     volumes:
-      - ./mlflow_db:/mlflow
+      - ./mlflow_db:/mlflow_db
+    environment:
+      AWS_DEFAULT_REGION: ap-south-1
     command: >
       mlflow server
-      --backend-store-uri sqlite:///mlflow/mlflow.db
-      --default-artifact-root s3://com.cg.cx-general/mlflow/artifacts
+      --backend-store-uri sqlite:///mlflow_db/mlflow.db
+      --default-artifact-root s3://com.cg.cx-general/mlflow-v2/
       --host 0.0.0.0
-      --port 5000
       --allowed-hosts "*"
-    environment:
-     AWS_DEFAULT_REGION: ap-south-1
